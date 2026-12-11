@@ -1,0 +1,66 @@
+spring:
+  application:
+    name: teachus-backend
+
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-stacktrace: never
+    include-message: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+teachus:
+  jwt:
+    secret: ${JWT_SECRET:}
+    issuer: ${JWT_ISSUER:teachus-backend}
+    access-token-expiration-seconds: ${JWT_ACCESS_EXPIRATION_SECONDS:900}
+    refresh-token-expiration-seconds: ${JWT_REFRESH_EXPIRATION_SECONDS:604800}
+
+  security:
+    brute-force:
+      max-attempts: ${AUTH_MAX_FAILED_ATTEMPTS:5}
+      lock-minutes: ${AUTH_LOCK_MINUTES:15}
+    cors:
+      allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://10.0.2.2:8080}
+
+  storage:
+    root: ${TEACHUS_STORAGE_DIR:./storage}
+
+  dev:
+    seed-enabled: ${BOOTSTRAP_SEED_ENABLED:false}
+    seed-password: ${BOOTSTRAP_SEED_PASSWORD:}
+
+  fcm:
+    enabled: ${FCM_ENABLED:false}
+    endpoint: ${FCM_ENDPOINT:}
+    server-key: ${FCM_SERVER_KEY:}
